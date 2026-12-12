@@ -3046,6 +3046,12 @@ type ClusterConfiguration struct {
 	// +rollout
 	// +optional
 	Proxy *configv1.ProxySpec `json:"proxy,omitempty"`
+
+	// pki specifies the cluster's PKI policy for internally-generated certificates.
+	// When omitted, each operator's built-in defaults apply (absent = each component's built-in defaults).
+	// +optional
+	// +openshift:enable:FeatureGate=ConfigurablePKI
+	PKI *PKISpec `json:"pki,omitempty,omitzero"`
 }
 
 // OperatorConfiguration specifies configuration for individual OCP operators in the cluster.
