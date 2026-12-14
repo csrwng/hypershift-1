@@ -1,0 +1,16 @@
+# Types copied from openshift/api into HyperShift API packages by hack/ocp-api-gen.
+# See the documentation in hack/ocp-api-gen/main.go.
+
+# The openshift/api version the api module vendors is the source of every copy.
+vendorDir: api/vendor
+
+copies:
+  # spec.configuration.pki of HostedCluster and HostedControlPlane.
+  # The patch replaces the format.qualifiedName() CEL of the name fields with
+  # regular expressions.
+  - output: api/hypershift/v1beta1/pki_types.go
+    package: v1beta1
+    source: github.com/openshift/api/config/v1alpha1
+    roots:
+      - PKISpec
+    patch: hack/ocp-api-gen/patches/pki_types.go.patch
